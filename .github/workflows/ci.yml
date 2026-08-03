@@ -50,7 +50,7 @@ jobs:
       - name: Rust Tests & Coverage
         run: cargo tarpaulin --out Xml --output-dir target/tarpaulin
       - name: Upload Rust Coverage
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           files: ./target/tarpaulin/cobertura.xml
           flags: rust
@@ -84,7 +84,7 @@ jobs:
       - name: Python Tests & Coverage
         run: uv run pytest --cov=sidecars --cov-report=xml:python-coverage.xml
       - name: Upload Python Coverage
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           files: ./python-coverage.xml
           flags: python
@@ -120,7 +120,7 @@ jobs:
       - name: Frontend Tests & Coverage
         run: npm run test -- --coverage
       - name: Upload TypeScript Coverage
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           files: ./coverage/clover.xml
           flags: typescript
